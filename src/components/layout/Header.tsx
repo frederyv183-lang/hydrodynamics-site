@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import SearchDialog, { SearchButton } from "./SearchDialog";
 
 const nav = [
@@ -6,6 +6,7 @@ const nav = [
   { href: "/models", label: "Модели" },
   { href: "/methods", label: "\u041c\u0435\u0442\u043e\u0434\u044b" },
   { href: "/calculators", label: "Калькуляторы" },
+  { href: "/theory", label: "Теория" },
   { href: "/glossary", label: "Глоссарий" },
   { href: "/symbols", label: "Сокращения" },
   { href: "/atmosphere", label: "Атмосфера и океан" },

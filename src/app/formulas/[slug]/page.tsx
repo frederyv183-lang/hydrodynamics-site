@@ -1,8 +1,9 @@
-﻿import { notFound } from "next/navigation";
+import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import Formula from "@/components/ui/Formula";
 import { formulas } from "@/data/formulas";
 
+import ContinuitySimulator from '@/components/ContinuitySimulator';
 type Params = { params: { slug: string } };
 
 export function generateStaticParams() {
@@ -63,6 +64,9 @@ export default function FormulaPage({ params }: Params) {
           </ul>
         </section>
       ) : null}
+        {/* === Интерактивная визуализация уравнения неразрывности === */}
+        {params.slug === 'continuity' && <ContinuitySimulator />}
+
     </article>
   );
 }
