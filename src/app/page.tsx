@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import Card from "@/components/ui/Card";
 import Section from "@/components/ui/Section";
 import Chart from "@/components/ui/Chart";
@@ -9,6 +9,12 @@ import { models } from "@/data/models";
 import { sections as atmosphereSections } from "@/data/atmosphere";
 
 const sections = [
+  {
+    href: "/exam",
+    title: "Экзамен",
+    description: "27 вопросов и дополнение по трём дисциплинам с графиками и самопроверкой.",
+    badge: "Подготовка"
+  },
   {
     href: "/formulas",
     title: "Формулы",

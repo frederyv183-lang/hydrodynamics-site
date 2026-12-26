@@ -1,7 +1,8 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import SearchDialog, { SearchButton } from "./SearchDialog";
 
 const nav = [
+  { href: "/exam", label: "Экзамен" },
   { href: "/formulas", label: "Формулы" },
   { href: "/models", label: "Модели" },
   { href: "/methods", label: "\u041c\u0435\u0442\u043e\u0434\u044b" },
@@ -16,10 +17,10 @@ const nav = [
 export default function Header() {
   return (
     <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-4 px-4 py-4">
         <Link
           href="/"
-          className="text-xl font-bold text-brand-700 hover:text-brand-800"
+          className="text-base sm:text-xl font-bold text-brand-700 hover:text-brand-800"
         >
           Гидродинамика
         </Link>
@@ -35,6 +36,7 @@ export default function Header() {
               </Link>
             ))}
           </nav>
+          <Link href="/exam" className="text-sm font-semibold text-teal-800 md:hidden">Экзамен</Link>
           <SearchButton />
         </div>
       </div>

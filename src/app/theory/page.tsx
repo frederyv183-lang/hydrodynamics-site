@@ -1,4 +1,6 @@
 "use client";
+import Curve from "@/components/Curve";
+
 
 import React from "react";
 import { BlockMath, InlineMath } from "react-katex";
@@ -24,7 +26,7 @@ export default function TheoryPage() {
             className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
           >
             <div className="flex items-start gap-4">
-              <div className="flex-1">
+              <div className="min-w-0 flex-1">
                 <h2 className="text-2xl font-bold text-brand-800 mb-3">
                   {section.title}
                 </h2>
@@ -37,6 +39,7 @@ export default function TheoryPage() {
                   <BlockMath math={section.formula} />
                 </div>
 
+                <Curve id={section.id==="continuity-equation"?"continuity-equation":section.id==="bernoulli-equation"?"theory-bernoulli":section.id==="reynolds-number"?"reynolds":section.id}/>
                 {/* Расшифровка переменных */}
                 {section.variables && section.variables.length > 0 && (
                   <div className="bg-blue-50/50 rounded-lg p-4">

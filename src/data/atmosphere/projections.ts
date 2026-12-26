@@ -66,7 +66,7 @@ export const projections: AtmosphereSection = {
       slug: "scale-stereo",
       title: "Масштаб стереографической проекции",
       short: "Зависимость m от широты для стереографической проекции.",
-      latex: String.raw`m(\varphi) = \frac{\sin 60^\circ}{1 + \sin \varphi}`,
+      latex: String.raw`m(\varphi) = \frac{1+\sin 60^\circ}{1 + \sin \varphi}`,
       about:
         "Для карт погоды СССР φ₁ = 60°. Масштаб зависит только от широты. На широте φ₁ m = 1.",
       variables: [
@@ -78,7 +78,7 @@ export const projections: AtmosphereSection = {
       slug: "scale-conic",
       title: "Масштаб конической проекции",
       short: "Зависимость m от широты для конической проекции Ламберта.",
-      latex: String.raw`m(\varphi) = \frac{\alpha}{a} k \left(\tg\frac{\pi/2 - \varphi}{2}\right)^{\alpha}`,
+      latex: String.raw`m(\varphi) = \frac{\alpha k}{a\cos\varphi} \left(\tan\frac{\pi/2 - \varphi}{2}\right)^{\alpha}`,
       about:
         "a — радиус Земли, k = 1.793a, α = 0.7156. Масштаб m = 1 на широтах 30° и 60° (широты касания секущего конуса).",
       variables: [

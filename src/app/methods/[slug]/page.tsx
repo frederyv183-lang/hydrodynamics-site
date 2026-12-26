@@ -1,3 +1,4 @@
+import Curve from "@/components/Curve";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -82,6 +83,7 @@ export default function MethodPage({ params }: { params: Params }) {
                 <div className="my-4 overflow-x-auto">
                   <Formula latex={formula.latex} display={true} />
                 </div>
+                <Curve id={method.slug+(i?"-"+i:"")} label="Разобрать на численном примере"/>
                 {formula.about && (
                   <p className="text-sm text-muted-foreground mb-3">{formula.about}</p>
                 )}

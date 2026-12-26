@@ -1,3 +1,4 @@
+import Experiment from "@/components/Experiment";
 import { notFound } from "next/navigation";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import Formula from "@/components/ui/Formula";
@@ -64,8 +65,8 @@ export default function FormulaPage({ params }: Params) {
           </ul>
         </section>
       ) : null}
-        {/* === Интерактивная визуализация уравнения неразрывности === */}
-        {params.slug === 'continuity' && <ContinuitySimulator />}
+        {/* Интерактивная визуализация */}
+        {params.slug === 'continuity' ? <ContinuitySimulator /> : <Experiment key={f.slug} slug={f.slug} />}
 
     </article>
   );

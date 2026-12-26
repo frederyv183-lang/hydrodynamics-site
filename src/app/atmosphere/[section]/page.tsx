@@ -1,3 +1,4 @@
+import Curve from "@/components/Curve";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
@@ -209,6 +210,7 @@ export default function AtmosphereSectionPage({ params }: Params) {
                 <Formula latex={f.latex} display />
               </div>
 
+              <Curve id={s.slug==="composition" && f.slug==="ideal-gas" ? "composition-gas" : s.slug==="dynamics" && f.slug==="thermal-wind" ? "dynamics-wind" : f.slug}/>
               {f.about ? (
                 <p className="mt-4 text-sm text-slate-700">{f.about}</p>
               ) : null}

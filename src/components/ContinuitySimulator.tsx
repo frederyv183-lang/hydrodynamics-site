@@ -12,12 +12,13 @@ interface Particle {
 }
 
 export default function ContinuitySimulator() {
+  const [paused,setPaused] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animationRef = useRef<number>(0);
   const particlesRef = useRef<Particle[]>([]);
 
   // Параметры, управляемые пользователем
-  const [density, setDensity] = useState(1.225); // кг/м³ (плотность воздуха)
+  const [density, setDensity] = useState(1.225); // кг/м³
   const [area1, setArea1] = useState(60);       // Условная площадь широкой части (в пикселях высоты)
   const [area2, setArea2] = useState(20);       // Условная площадь узкой части
   const [baseVelocity, setBaseVelocity] = useState(2); // Базовая скорость (пикселей за кадр)
@@ -25,7 +26,7 @@ export default function ContinuitySimulator() {
   // Пересчет скорости во втором сечении (для отображения)
   // Q = v1 * A1 = v2 * A2 => v2 = v1 * (A1 / A2)
   const velocity2 = area2 > 0 ? baseVelocity * (area1 / area2) : 0;
-  const massFlowRate = density * baseVelocity * area1;
+  const massFlowRate = density * baseVelocity * area1 / 10000;
 
   // Функция инициализации/сброса частиц
   const initParticles = useCallback(() => {
@@ -35,14 +36,15 @@ export default function ContinuitySimulator() {
     if (!ctx) return;
 
     const particles: Particle[] = [];
+    const {width,height} = canvas.getBoundingClientRect();
     const particleCount = 80; // Количество шариков
 
     for (let i = 0; i < particleCount; i++) {
       // Начальная позиция: левая часть трубы
-      const x = Math.random() * (canvas.width * 0.4); // в первой половине
+      const x = Math.random() * width;
       // Y зависит от формы трубы в этой точке
-      const localArea = interpolateArea(x, canvas.width, area1, area2);
-      const yCenter = canvas.height / 2;
+      const localArea = interpolateArea(x, width, area1, area2);
+      const yCenter = height / 2;
       const y = yCenter + (Math.random() - 0.5) * localArea;
 
       particles.push({
@@ -124,7 +126,7 @@ export default function ContinuitySimulator() {
         p.vx = baseVelocity * speedFactor;
 
         // Движение
-        p.x += p.vx * 0.5; // коэффициент замедления для плавности
+        if(!paused) p.x += p.vx * 0.5; // коэффициент замедления для плавности
 
         // Если частица вышла за пределы — возвращаем в начало
         if (p.x > width + 10) {
@@ -136,6 +138,7 @@ export default function ContinuitySimulator() {
 
         // Ограничиваем Y в пределах трубы (чтобы шарики не вылетали за стенки)
         const currentLocalArea = interpolateArea(p.x, width, area1, area2);
+        p.y = yCenter + (p.y-yCenter)*currentLocalArea/localArea;
         const minY = yCenter - currentLocalArea + p.radius;
         const maxY = yCenter + currentLocalArea - p.radius;
         p.y = Math.max(minY, Math.min(maxY, p.y));
@@ -151,7 +154,7 @@ export default function ContinuitySimulator() {
         ctx.stroke();
       });
 
-      animationRef.current = requestAnimationFrame(animate);
+      if (!paused) animationRef.current = requestAnimationFrame(animate);
     };
 
     animate();
@@ -160,10 +163,11 @@ export default function ContinuitySimulator() {
     return () => {
       if (animationRef.current) cancelAnimationFrame(animationRef.current);
     };
-  }, [area1, area2, baseVelocity, initParticles]);
+  }, [area1, area2, baseVelocity, initParticles, paused]);
 
   // Перезапуск симуляции при изменении параметров
   const handleReset = () => {
+    setPaused(false);
     particlesRef.current = [];
     initParticles();
   };
@@ -174,7 +178,7 @@ export default function ContinuitySimulator() {
         Интерактивная визуализация: Уравнение неразрывности
       </h3>
       <p className="text-sm text-gray-500 mb-6">
-        Наблюдайте, как частицы ускоряются в узкой части трубы, сохраняя массовый расход.
+        При постоянной плотности v₁A₁ = v₂A₂. Массовый расход равен ρv₁A₁. Площади переводятся из см² в м², размер канала на рисунке условный.
       </p>
 
       {/* Canvas для анимации */}
@@ -196,40 +200,40 @@ export default function ContinuitySimulator() {
             Плотность (ρ), кг/м³
           </label>
           <input
-            type="number"
+            type="number" min="0" aria-label="Плотность, кг/м³"
             value={density}
-            onChange={(e) => setDensity(parseFloat(e.target.value) || 0)}
-            step="0.1"
+            onChange={(e) => setDensity(Math.max(0,Number(e.target.value)))}
+            step="any"
             className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
           />
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
-            Широкая часть (A₁)
+            Вход (A₁)
           </label>
           <input
             type="range"
-            min="10"
+            aria-label="Площадь на входе" min="10"
             max="80"
             value={area1}
             onChange={(e) => setArea1(parseFloat(e.target.value))}
             className="w-full h-10"
           />
-          <span className="text-xs text-gray-500">{area1} px</span>
+          <span className="text-xs text-gray-500">{area1} см²</span>
         </div>
         <div>
           <label className="block text-sm font-medium text-blue-700 mb-1">
-            Узкая часть (A₂)
+            Выход (A₂)
           </label>
           <input
             type="range"
-            min="5"
+            aria-label="Площадь на выходе" min="5"
             max="80"
             value={area2}
             onChange={(e) => setArea2(parseFloat(e.target.value))}
             className="w-full h-10"
           />
-          <span className="text-xs text-gray-500">{area2} px</span>
+          <span className="text-xs text-gray-500">{area2} см²</span>
         </div>
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-1">
@@ -237,26 +241,26 @@ export default function ContinuitySimulator() {
           </label>
           <input
             type="range"
-            min="0.5"
+            aria-label="Начальная скорость" min="0.5"
             max="5"
             step="0.1"
             value={baseVelocity}
             onChange={(e) => setBaseVelocity(parseFloat(e.target.value))}
             className="w-full h-10"
           />
-          <span className="text-xs text-gray-500">{baseVelocity.toFixed(1)} px/кадр</span>
+          <span className="text-xs text-gray-500">{baseVelocity.toFixed(1)} м/с</span>
         </div>
       </div>
 
       {/* Результаты расчета */}
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
         <div className="p-3 bg-blue-50 rounded-lg border border-blue-100">
-          <p className="text-xs text-blue-900">Скорость в узкой части</p>
+          <p className="text-xs text-blue-900">Скорость на выходе</p>
           <p className="text-lg font-bold text-blue-700">{velocity2.toFixed(2)} м/с</p>
         </div>
         <div className="p-3 bg-indigo-50 rounded-lg border border-indigo-100">
-          <p className="text-xs text-indigo-900">Массовый расход (Q)</p>
-          <p className="text-lg font-bold text-indigo-700">{massFlowRate.toFixed(1)} кг/с</p>
+          <p className="text-xs text-indigo-900">Массовый расход (ṁ)</p>
+          <p className="text-lg font-bold text-indigo-700">{massFlowRate.toPrecision(4)} кг/с</p>
         </div>
         <div className="p-3 bg-gray-50 rounded-lg border border-gray-200 col-span-2 md:col-span-1">
           <p className="text-xs text-gray-600">Отношение площадей A₁/A₂</p>
@@ -266,6 +270,7 @@ export default function ContinuitySimulator() {
         </div>
       </div>
 
+      <button className="mt-4 mr-2 rounded-lg bg-teal-800 px-4 py-2 text-sm text-white" onClick={()=>setPaused(!paused)}>{paused?"Запустить":"Пауза"}</button>
       <button
         onClick={handleReset}
         className="mt-4 px-4 py-2 text-sm bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors text-gray-700"

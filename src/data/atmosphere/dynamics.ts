@@ -39,7 +39,7 @@ export const dynamics: AtmosphereSection = {
       slug: "thermal-wind",
       title: "Термический ветер",
       short: "Сдвиг геострофического ветра между двумя уровнями.",
-      latex: "\\vec{V}_T = \\vec{V}_g(z_2) - \\vec{V}_g(z_1) = -\\frac{g}{f} \\int_{z_1}^{z_2} \\frac{1}{T} \\left( \\vec{k} \\times \\nabla T \\right) \\, dz",
+      latex: "\\vec{V}_T = \\vec{V}_g(z_2) - \\vec{V}_g(z_1) = \\frac{g}{f} \\int_{z_1}^{z_2} \\frac{1}{T} \\left( \\vec{k} \\times \\nabla T \\right) \\, dz",
       about: "Вектор сдвига геострофического ветра между двумя уровнями. Направлен параллельно изотермам так, что более холодный воздух остается слева (в Северном полушарии).",
       variables: [
         { symbol: "\\vec{V}_T", meaning: "Вектор термического ветра (м/с)" },

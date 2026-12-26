@@ -1,3 +1,4 @@
+import Curve from "@/components/Curve";
 import Link from "next/link";
 import Formula from "@/components/ui/Formula";
 import StokesCalculator from "@/components/calculators/StokesCalculator";
@@ -63,6 +64,7 @@ export default function StokesPage() {
           <p>
             где η₀ = 1.716·10⁻⁵ Па·с, T₀ = 273.15 K, S = 110.4 K.
           </p>
+          <Curve id="sutherland" label="График вязкости воздуха"/>
           <p>
             <strong>Число Рейнольдса</strong> капли Re = v·r / ν позволяет оценить
             применимость закона Стокса:

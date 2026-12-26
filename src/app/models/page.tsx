@@ -32,6 +32,7 @@ export default function ModelsPage() {
         <p className="text-lg text-muted-foreground">
           {"\u041c\u0430\u0442\u0435\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u043c\u043e\u0434\u0435\u043b\u0438, \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0435\u043c\u044b\u0435 \u0432 \u0433\u0438\u0434\u0440\u043e\u0434\u0438\u043d\u0430\u043c\u0438\u043a\u0435 \u0438 \u0447\u0438\u0441\u043b\u0435\u043d\u043d\u043e\u043c \u043f\u0440\u043e\u0433\u043d\u043e\u0437\u0435 \u043f\u043e\u0433\u043e\u0434\u044b."}
         </p>
+        <p className="mt-2 text-sm text-teal-800">В каждой карточке есть интерактивный опыт. Для прогнозных систем можно сравнить шаг сетки на одном и том же фронте.</p>
       </header>
 
       {sortedCategories.map((category) => (

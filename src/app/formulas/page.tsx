@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import Formula from "@/components/ui/Formula";
 import { formulas } from "@/data/formulas";
 
@@ -11,7 +11,7 @@ export default function FormulasPage() {
     <div>
       <h1 className="text-3xl font-bold text-brand-900">Формулы</h1>
       <p className="mt-2 text-slate-600">
-        Справочник основных формул гидродинамики.
+        Откройте формулу, измените параметры и проследите за движением потока в интерактивном опыте.
       </p>
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2">

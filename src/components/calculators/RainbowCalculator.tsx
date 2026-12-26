@@ -2,23 +2,19 @@
 
 import { useState } from "react";
 
-// Дисперсия воды (формула Коши, упрощённая), λ в нм → n
-// n(λ) ≈ 1.3199 + 6878/λ² − 1.132·10⁹/λ⁴
+// Приближение Коши для видимого диапазона, длина волны в нм.
 function waterN(lambdaNm: number): number {
-  return 1.3199 + 6878 / (lambdaNm * lambdaNm) - 1.132e9 / Math.pow(lambdaNm, 4);
+  return 1.324 + 3000 / lambdaNm ** 2;
 }
 
-// Угол главной радуги (1 отражение): cos θ = (n² − 1) / (n² + 1)
 function primaryAngleDeg(n: number): number {
-  const cosT = (n * n - 1) / (n * n + 1);
-  return (Math.acos(cosT) * 180) / Math.PI;
+  const i = Math.asin(Math.sqrt((4 - n*n)/3));
+  return (4*Math.asin(Math.sin(i)/n)-2*i)*180/Math.PI;
 }
 
-// Угол вторичной радуги (2 отражения): cos θ = √((9 − n²) / 8)
 function secondaryAngleDeg(n: number): number {
-  const arg = (9 - n * n) / 8;
-  if (arg < 0) return NaN;
-  return (Math.acos(Math.sqrt(arg)) * 180) / Math.PI;
+  const i = Math.asin(Math.sqrt((9 - n*n)/8));
+  return 180+(2*i-6*Math.asin(Math.sin(i)/n))*180/Math.PI;
 }
 
 // Соответствие длин волн и цветов
@@ -84,18 +80,18 @@ export default function RainbowCalculator() {
         <dl className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div className="flex items-baseline justify-between gap-2">
             <dt className="text-sm text-slate-600">n (при λ)</dt>
-            <dd className="font-mono text-sm text-slate-900">{n.toFixed(5)}</dd>
+            <dd className="font-mono text-sm text-slate-900">{lambdaOk?n.toFixed(5):"—"}</dd>
           </div>
           <div className="flex items-baseline justify-between gap-2">
             <dt className="text-sm text-slate-600">θ главной радуги</dt>
             <dd className="font-mono text-sm font-semibold text-sky-700">
-              {thetaPrimary.toFixed(2)}°
+              {lambdaOk?thetaPrimary.toFixed(2)+"°":"—"}
             </dd>
           </div>
           <div className="flex items-baseline justify-between gap-2 sm:col-span-2">
             <dt className="text-sm text-slate-600">θ вторичной радуги</dt>
             <dd className="font-mono text-sm text-slate-900">
-              {isNaN(thetaSecondary) ? "—" : `${thetaSecondary.toFixed(2)}°`}
+              {!lambdaOk || isNaN(thetaSecondary) ? "—" : `${thetaSecondary.toFixed(2)}°`}
             </dd>
           </div>
         </dl>
@@ -133,10 +129,9 @@ export default function RainbowCalculator() {
       </div>
 
       <p className="text-xs leading-relaxed text-slate-500">
-        Формулы: угол главной радуги cos θ = (n² − 1) / (n² + 1), вторичной —
-        cos θ = √((9 − n²) / 8). Показатель преломления воды n(λ) — по формуле
-        Коши (упрощённая). Дисперсия объясняет, почему красный цвет радуги
-        снаружи (θ ≈ 42.4°), а фиолетовый внутри (θ ≈ 40.6°).
+        Углы отсчитываются от противосолнечной точки. Для каждого порядка
+        выбирается свой угол падения i. Показатель преломления приближённо равен
+        1,324 + 3000/λ² при λ в нм. Это учебная модель дисперсии.
       </p>
     </div>
   );
