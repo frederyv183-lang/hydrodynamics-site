@@ -1,7 +1,7 @@
 export type Control = [string,number,number,number,number];
 type Point = [number,number];
 type Pen = ReturnType<typeof tools>;
-type Experiment = {
+export type Experiment = {
   title:string;
   controls:Control[];
   math:string;

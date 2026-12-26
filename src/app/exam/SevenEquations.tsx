@@ -1,4 +1,5 @@
 import Formula from "@/components/ui/Formula";
+import labs from "./labs";
 import Experiment from "@/components/Experiment";
 
 const newton="Второй закон Ньютона для единицы массы во вращающейся системе Земли.";
@@ -49,6 +50,7 @@ export default function SevenEquations(){
     <summary className="cursor-pointer font-bold text-teal-900">{i+1}. {name}</summary>
     <div className="my-3 overflow-x-auto rounded-lg bg-teal-50 px-2"><Formula display latex={math}/></div>
     {parts.map((part,j)=><div key={j} className="mt-3"><h4 className="font-semibold">{["Исходный закон","Обозначения","Физический смысл и применение","Как решить"][j]}</h4><p>{part}</p></div>)}
+    <Experiment slug={"eq"+(i+1)} custom={labs["eq"+(i+1)]}/>
   </details>)}
   <h3 className="text-xl font-bold">Как решают систему вместе</h3>
   <ol className="list-decimal space-y-2 pl-6">

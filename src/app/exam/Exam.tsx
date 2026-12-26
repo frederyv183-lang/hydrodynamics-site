@@ -1,6 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
+import Experiment from "@/components/Experiment";
+import labs from "./labs";
 import SevenEquations from "./SevenEquations";
 import Formula from "@/components/ui/Formula";
 import Surface, { scenes, type SceneId } from "./Surface";
@@ -65,6 +68,15 @@ export default function Exam() {
         <span className="mt-1 block font-semibold">{block.name}</span>
       </button>)}
     </div>
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-teal-200 bg-teal-50 p-4">
+      <div><h2 className="font-bold text-teal-950">Проверочный тест · Блок {q.b+1}</h2>
+      <p className="text-sm text-teal-900">{q.b===2?17:blocks[q.b].items.length} заданий · Новые варианты и разбор ошибок</p></div>
+      <Link href={"/exam/test/"+(q.b+1)} className="rounded-xl bg-teal-800 px-5 py-3 font-semibold text-white hover:bg-teal-900">Открыть тест →</Link>
+    </div>
+    {q.b===1 && <Link href="/exam/statistics" className="block rounded-2xl border border-teal-200 bg-white p-4 hover:border-teal-600">
+      <strong className="block text-teal-900">Теоретический материал →</strong>
+      <span className="text-sm text-slate-600">Основные формулы и критерии · 13 примеров с решениями · Интерактивный опыт</span>
+    </Link>}
     <nav aria-label="Практикум 3D" className="flex flex-wrap items-center gap-2 text-sm">
       <strong className="mr-1 text-slate-700">Практикум 3D</strong>
       {(Object.keys(scenes) as SceneId[]).map(key=><button key={key} onClick={()=>open(key)} aria-pressed={key===id}
@@ -94,6 +106,7 @@ export default function Exam() {
             <div className="overflow-x-auto"><Formula display latex={q.math}/></div>
             <p className="text-sm leading-6">{q.key}</p>
           </div>
+          {id!=="3-6" && <Experiment key={id} slug={id==="1-4"?"dew":id==="1-5"?"balloon":id} custom={labs[id]}/>}
           {id in scenes && <Surface id={id as SceneId}/>}
           <h3 className="text-lg font-bold text-slate-900">Практика по графику</h3>
           <p>{q.task}</p>

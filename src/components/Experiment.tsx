@@ -2,10 +2,10 @@
 
 import {useEffect,useRef,useState} from "react";
 import Formula from "./ui/Formula";
-import {experiment,tools} from "./experiments";
+import {experiment,tools,type Experiment as Spec} from "./experiments";
 
-export default function Experiment({slug}:{slug:string}){
-  const lab=experiment(slug);
+export default function Experiment({slug,custom}:{slug:string;custom?:Spec}){
+  const lab=custom??experiment(slug);
   const defaults=()=>lab?.controls.map(c=>c[4])??[];
   const [values,setValues]=useState(defaults);
   const [running,play]=useState(false);
@@ -46,7 +46,7 @@ export default function Experiment({slug}:{slug:string}){
       <span className="text-xs font-bold uppercase tracking-widest text-teal-700">Интерактивная визуализация</span>
       <h2 className="mt-1 text-xl font-bold">{lab.title}</h2>
       <p className="mt-2 text-sm leading-6 text-slate-600">{lab.note}</p>
-      <div className="overflow-x-auto"><Formula display latex={lab.math}/></div>
+      {lab.math && <div className="overflow-x-auto"><Formula display latex={lab.math}/></div>}
     </div>
     <canvas ref={canvas} width="1360" height="600" role="img" aria-label={lab.title} className="block w-full bg-slate-900"/>
     <div className="flex flex-wrap items-center justify-between gap-2 bg-slate-100 px-4 py-2 text-sm">
